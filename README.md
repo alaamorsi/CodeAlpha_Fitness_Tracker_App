@@ -17,11 +17,11 @@ A workout app that shows how to do each exercise and keeps a running total of yo
 - **Two ready-made plans:** a daily exercise plan and a full-body HIIT plan
 - **Exercise guides:** an animation and a short instruction for each exercise
 - **Activity report:** total workouts, minutes and calories, saved to your account
-- **Sign-in:** email or Google
+- **Sign-in:** email or Google, with password reset by email
 - **Setup screens:** gender, age, height, weight and goal
 - **Dark design:** graphite and volt on every screen, with layouts tested at three phone sizes and with larger text
 
-> **Work in progress:** the statistics chart on the report screen shows sample data, the setup answers do not change the plans yet, and the "Forgot password?" button is not connected yet.
+> **Work in progress:** the statistics chart on the report screen shows sample data, and the setup answers do not change the plans yet.
 
 ## Built with
 

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class BuildTextButton extends StatelessWidget {
   final String text;
-  final void Function() onPressedText;
+  final void Function()? onPressedText;
 
   const BuildTextButton(
       {super.key, required this.text, required this.onPressedText});

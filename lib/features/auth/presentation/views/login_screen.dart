@@ -10,7 +10,7 @@ import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/bui
 import 'package:fitness_tracker_app/core/shared_widgets/build_button.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_continue_with_google.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_or_divider.dart';
-import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_text_button.dart';
+import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_forgot_password.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_text_form_field.dart';
 import 'package:fitness_tracker_app/features/home/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/setup/presentation/views/setup_screen.dart';
@@ -139,10 +139,8 @@ class LoginScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Align(
                         alignment: Alignment.centerRight,
-                        child: BuildTextButton(
-                          text: 'Forgot password?',
-                          onPressedText: () {},
-                        ),
+                        child: BuildForgotPassword(
+                            emailController: emailController),
                       ),
                       const SizedBox(height: 12),
                       BuildButton(
