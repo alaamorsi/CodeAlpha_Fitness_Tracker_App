@@ -2,6 +2,14 @@
 
 A workout app that shows how to do each exercise and keeps a running total of your activity. Built with Flutter during my internship at CodeAlpha.
 
+<p>
+  <img src="docs/screenshots/home.webp" width="240" alt="Home screen with workout plans and body areas">
+  <img src="docs/screenshots/report.webp" width="240" alt="Activity report">
+  <img src="docs/screenshots/setup.webp" width="240" alt="Setup screen">
+</p>
+
+*Shown with sample data.*
+
 ## Features
 
 - **Exercises by body part:** chest, shoulders, arms, back, stomach and legs
