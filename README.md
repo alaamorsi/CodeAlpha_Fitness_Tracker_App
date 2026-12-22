@@ -4,8 +4,9 @@ A workout app that shows how to do each exercise and keeps a running total of yo
 
 <p>
   <img src="docs/screenshots/home.webp" width="240" alt="Home screen with workout plans and body areas">
-  <img src="docs/screenshots/report.webp" width="240" alt="Activity report">
-  <img src="docs/screenshots/setup.webp" width="240" alt="Setup screen">
+  <img src="docs/screenshots/plan.webp" width="240" alt="Daily exercise plan with its exercises">
+  <img src="docs/screenshots/report.webp" width="240" alt="Activity report with totals and a weekly chart">
+  <img src="docs/screenshots/setup.webp" width="240" alt="First setup question">
 </p>
 
 *Shown with sample data.*
@@ -16,10 +17,11 @@ A workout app that shows how to do each exercise and keeps a running total of yo
 - **Two ready-made plans:** a daily exercise plan and a full-body HIIT plan
 - **Exercise guides:** an animation and a short instruction for each exercise
 - **Activity report:** total workouts, minutes and calories, saved to your account
-- **Sign-in:** email or Google, with password reset
+- **Sign-in:** email or Google
 - **Setup screens:** gender, age, height, weight and goal
+- **Dark design:** graphite and volt on every screen, with layouts tested at three phone sizes and with larger text
 
-> **Work in progress:** the statistics chart on the report screen shows sample data, and the setup answers do not change the plans yet.
+> **Work in progress:** the statistics chart on the report screen shows sample data, the setup answers do not change the plans yet, and the "Forgot password?" button is not connected yet.
 
 ## Built with
 
@@ -66,6 +68,10 @@ You need a Flutter version that includes Dart 3.5.3 or later, your own Firebase 
    ```
 
 4. Run the app with `flutter run --dart-define-from-file=api_keys.json`.
+
+## Tests
+
+Run `flutter test`. The widget and layout tests need no Firebase project or API key.
 
 ## Author
 
