@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
 import 'package:fitness_tracker_app/core/constants/variables.dart';
 import 'package:fitness_tracker_app/core/services/bloc_observer.dart';
 import 'package:fitness_tracker_app/core/services/cache_helper.dart';
@@ -6,7 +7,6 @@ import 'package:fitness_tracker_app/core/services/dio_helper.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/home/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/home/presentation/view_models/states.dart';
-import 'package:fitness_tracker_app/features/home/presentation/views/home_main_screen.dart';
 import 'package:fitness_tracker_app/features/splash/presentation/views/splash_screen.dart';
 import 'package:fitness_tracker_app/firebase_options.dart';
 import 'package:flutter/material.dart';
@@ -37,17 +37,15 @@ class MyApp extends StatelessWidget {
       builder: (_, child) {
         return MultiBlocProvider(
           providers: [
-            BlocProvider(create: (context)=>HomeCubit()..getReportData()),
-            BlocProvider(create: (context)=>AuthenticationCubit()),
+            BlocProvider(create: (context) => HomeCubit()..getReportData()),
+            BlocProvider(create: (context) => AuthenticationCubit()),
           ],
-          child: BlocConsumer<HomeCubit,HomeStates>(
-            listener: (context,state){},
-            builder: (context,state){
+          child: BlocConsumer<HomeCubit, HomeStates>(
+            listener: (context, state) {},
+            builder: (context, state) {
               return MaterialApp(
                 debugShowCheckedModeBanner: false,
-                theme: ThemeData(
-                  fontFamily: 'OutFit',
-                ),
+                theme: buildAppTheme(),
                 home: child,
               );
             },

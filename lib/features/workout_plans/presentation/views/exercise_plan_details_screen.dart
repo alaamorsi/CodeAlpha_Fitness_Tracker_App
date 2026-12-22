@@ -1,18 +1,18 @@
 import 'dart:math';
 import 'package:fitness_tracker_app/core/constants/colors.dart';
-import 'package:fitness_tracker_app/core/constants/images.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
 import 'package:fitness_tracker_app/core/shared_function/navigation.dart';
 import 'package:fitness_tracker_app/core/shared_widgets/build_button.dart';
+import 'package:fitness_tracker_app/features/home/data/models/exercise_model.dart';
 import 'package:fitness_tracker_app/features/home/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/home/presentation/view_models/states.dart';
 import 'package:fitness_tracker_app/features/home/presentation/views/home_main_screen.dart';
 import 'package:fitness_tracker_app/features/workout_plans/presentation/views/exercise_details_screen.dart';
 import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_exercise_item.dart';
 import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_plan_app_bar.dart';
-import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_plan_item.dart';
+import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_plan_summary.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ExercisePlanDetailsScreen extends StatelessWidget {
   final String title;
@@ -23,6 +23,9 @@ class ExercisePlanDetailsScreen extends StatelessWidget {
   final String image;
   final List<int> options = [5, 10, 15, 20];
 
+  // Picked once per exercise, so the list holds still when it rebuilds.
+  final Map<int, int> reps = {};
+
   ExercisePlanDetailsScreen(
       {super.key,
       required this.title,
@@ -32,152 +35,109 @@ class ExercisePlanDetailsScreen extends StatelessWidget {
       required this.numKcal,
       required this.image});
 
+  List<ExerciseModel> _exercises(HomeCubit homeCubit) {
+    switch (title) {
+      case 'Full-Body HIIT Blast':
+        return homeCubit.exercisesFullBodyPlanList;
+      case 'Daily Exercise':
+        return homeCubit.exercisesDailyPlanList;
+      default:
+        return homeCubit.exerciseList;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeStates>(
       listener: (context, state) {},
       builder: (context, state) {
         return Scaffold(
-          appBar: BuildPlanAppBar(
-              onPressed: () {
-                navigateAndFinish(context, const HomeMainScreen());
-              },
-              image: image),
-          body: Container(
-            width: double.infinity,
-            height: double.infinity,
-            color: Colors.white,
-            padding: EdgeInsets.all(15.0.w),
-            child: state is HomeGetDataLoadingState
-                ? const Center(
-                    child: CircularProgressIndicator(
-                    color: mainColor,
-                  ))
-                : SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: TextStyle(
-                              fontSize: 21.0.sp,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black),
-                        ),
-                        SizedBox(
-                          height: 10.0.h,
-                        ),
-                        Text(
-                          description,
-                          style: TextStyle(
-                              fontSize: 16.0.sp,
-                              color: Colors.black.withOpacity(0.5),
-                              fontWeight: FontWeight.w400),
-                        ),
-                        SizedBox(
-                          height: 10.0.h,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            BuildPlanItem(
-                                image: workoutsBImage,
-                                num: numWorkouts,
-                                name: 'workouts'),
-                            SizedBox(
-                              width: 10.0.w,
-                            ),
-                            BuildPlanItem(
-                                image: minutesBImage,
-                                num: numMinutes,
-                                name: 'minutes'),
-                            SizedBox(
-                              width: 10.0.w,
-                            ),
-                            BuildPlanItem(
-                                image: kcalBImage, num: numKcal, name: 'kcal'),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20.0.h,
-                        ),
-                        ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) => title ==
-                                  'Daily Exercise'
-                              ? BuildExerciseItem(
-                                  image: HomeCubit.get(context)
-                                      .exercisesDailyPlanList[index]
-                                      .gifUrl,
-                                  name: HomeCubit.get(context)
-                                      .exercisesDailyPlanList[index]
-                                      .name,
-                                  times:
-                                      'X${options[Random().nextInt(options.length)]}')
-                              : title == 'Full-Body HIIT Blast'
-                                  ? BuildExerciseItem(
-                                      image: HomeCubit.get(context)
-                                          .exercisesFullBodyPlanList[index]
-                                          .gifUrl,
-                                      name: HomeCubit.get(context)
-                                          .exercisesFullBodyPlanList[index]
-                                          .name,
-                                      times:
-                                          'X${options[Random().nextInt(options.length)]}')
-                                  : BuildExerciseItem(
-                                      image: HomeCubit.get(context)
-                                          .exerciseList[index]
-                                          .gifUrl,
-                                      name: HomeCubit.get(context)
-                                          .exerciseList[index]
-                                          .name,
-                                      times:
-                                          'X${options[Random().nextInt(options.length)]}'),
-                          separatorBuilder: (context, index) => SizedBox(
-                            height: 20.0.h,
-                          ),
-                          itemCount: title == 'Daily Exercise'
-                              ? HomeCubit.get(context)
-                                  .exercisesDailyPlanList
-                                  .length
-                              : title == 'Full-Body HIIT Blast'
-                                  ? HomeCubit.get(context)
-                                      .exercisesFullBodyPlanList
-                                      .length
-                                  : HomeCubit.get(context).exerciseList.length,
-                        ),
-                      ],
-                    ),
-                  ),
-          ),
-          floatingActionButton: Container(
-            width: double.infinity,
-            height: 60.0.h,
-            color: Colors.white,
-            padding: EdgeInsets.symmetric(vertical: 10.0.w, horizontal: 20.0.w),
-            child: BuildButton(
+          body: CustomScrollView(
+            slivers: [
+              BuildPlanAppBar(
+                image: image,
+                title: title,
                 onPressed: () {
-                  navigateTo(
-                      context,
-                      ExerciseDetailsScreen(
-                        type: title,
-                        workouts: int.parse(numWorkouts),
-                        minutes: int.parse(numMinutes),
-                        kcal: int.parse(numKcal),
-                      ));
+                  navigateAndFinish(context, const HomeMainScreen());
                 },
-                text: 'Start',
-                textColor: Colors.white,
-                backColor: mainColor, isLoading: false,),
+              ),
+              SliverToBoxAdapter(
+                child: BuildPlanSummary(
+                  description: description,
+                  numWorkouts: numWorkouts,
+                  numMinutes: numMinutes,
+                  numKcal: numKcal,
+                ),
+              ),
+              if (state is HomeGetDataLoadingState)
+                const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.all(40),
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                )
+              else
+                _buildExercises(_exercises(HomeCubit.get(context))),
+            ],
           ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerDocked,
+          bottomNavigationBar: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: backgroundColor,
+              border: Border(top: BorderSide(color: lineColor)),
+            ),
+            child: SafeArea(
+              top: false,
+              minimum: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                    screenPadding, 12, screenPadding, 0),
+                child: BuildButton(
+                  onPressed: () {
+                    navigateTo(
+                        context,
+                        ExerciseDetailsScreen(
+                          type: title,
+                          workouts: int.parse(numWorkouts),
+                          minutes: int.parse(numMinutes),
+                          kcal: int.parse(numKcal),
+                        ));
+                  },
+                  text: 'Start',
+                  isLoading: false,
+                ),
+              ),
+            ),
+          ),
         );
       },
+    );
+  }
+
+  Widget _buildExercises(List<ExerciseModel> exercises) {
+    if (exercises.isEmpty) {
+      return SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.all(screenPadding),
+          child: Text(
+            'The exercises could not be loaded. Go back and open this plan again to retry.',
+            style: appTextTheme.bodyMedium,
+          ),
+        ),
+      );
+    }
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(screenPadding, 0, screenPadding, 20),
+      sliver: SliverList.separated(
+        itemCount: exercises.length,
+        separatorBuilder: (context, index) =>
+            const Divider(height: 1, thickness: 1, color: lineColor),
+        itemBuilder: (context, index) => BuildExerciseItem(
+          image: exercises[index].gifUrl,
+          name: exercises[index].name,
+          times:
+              '×${reps.putIfAbsent(index, () => options[Random().nextInt(options.length)])}',
+        ),
+      ),
     );
   }
 }

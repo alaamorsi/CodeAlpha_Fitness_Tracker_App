@@ -1,6 +1,7 @@
-import 'package:fitness_tracker_app/core/constants/colors.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
 import 'package:fitness_tracker_app/core/shared_function/navigation.dart';
 import 'package:fitness_tracker_app/core/shared_widgets/build_button.dart';
+import 'package:fitness_tracker_app/core/shared_widgets/build_step_header.dart';
 import 'package:fitness_tracker_app/features/home/presentation/views/home_main_screen.dart';
 import 'package:fitness_tracker_app/features/setup/presentation/views/widgets/build_age.dart';
 import 'package:fitness_tracker_app/features/setup/presentation/views/widgets/build_genders.dart';
@@ -9,7 +10,6 @@ import 'package:fitness_tracker_app/features/setup/presentation/views/widgets/bu
 import 'package:fitness_tracker_app/features/setup/presentation/views/widgets/build_weight.dart';
 import 'package:fitness_tracker_app/features/setup/presentation/views/finish_setup_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key});
@@ -21,7 +21,13 @@ class SetupScreen extends StatefulWidget {
 class _SetupScreenState extends State<SetupScreen> {
   late PageController pageController;
   int pageNumber = 1;
-  List<Widget> widgetsList = [const BuildGenders(), const BuildAge(), const BuildHeight(),const BuildWeight(),const BuildGoal()];
+  List<Widget> widgetsList = [
+    const BuildGenders(),
+    const BuildAge(),
+    const BuildHeight(),
+    const BuildWeight(),
+    const BuildGoal()
+  ];
 
   @override
   void initState() {
@@ -37,105 +43,80 @@ class _SetupScreenState extends State<SetupScreen> {
     super.dispose();
   }
 
+  void _goToPage(int index) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      pageController.jumpToPage(index);
+      return;
+    }
+    pageController.animateToPage(
+      index,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Colors.white,
-        padding: EdgeInsets.only(
-            top: 50.0.h, left: 13.0.w, right: 13.0.w, bottom: 20.0.h),
+      body: SafeArea(
+        minimum: const EdgeInsets.only(top: 12, bottom: 20),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (pageNumber > 1)
-                  IconButton(
-                      onPressed: () {
-                        pageController.previousPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut);
-                      },
-                      icon: const Icon(Icons.arrow_back)),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(left: 30.0.w, right: 30.0.w),
-                    child: LinearProgressIndicator(
-                      value: 1 / 5 * pageNumber ,
-                      color: mainColor,
-                      backgroundColor: Colors.grey.withOpacity(0.3),
-                      minHeight: 10.0.h,
-                      borderRadius: BorderRadius.circular(12.0.sp),
-                    ),
-                  ),
-                ),
-                Text(
-                  '$pageNumber/5',
-                  style: TextStyle(
-                      fontSize: 18.0.sp,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w500),
-                ),
-              ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: screenPadding),
+              child: BuildStepHeader(
+                step: pageNumber,
+                total: widgetsList.length,
+                icon: Icons.arrow_back_rounded,
+                tooltip: 'Back',
+                onPressed:
+                    pageNumber > 1 ? () => _goToPage(pageNumber - 2) : null,
+              ),
             ),
             Expanded(
               child: PageView.builder(
                 controller: pageController,
-                itemCount: 5,
+                itemCount: widgetsList.length,
                 physics: const NeverScrollableScrollPhysics(),
                 onPageChanged: (int index) {
-                  if (index < 5) {
-                    if (index < pageNumber - 1) {
-                      setState(() {
-                        pageNumber--;
-                      });
-                    } else {
-                      setState(() {
-                        pageNumber++;
-                      });
-                    }
-                  }
+                  setState(() {
+                    pageNumber = index + 1;
+                  });
                 },
-                itemBuilder: (context, index) => widgetsList[pageNumber - 1],
+                itemBuilder: (context, index) => widgetsList[index],
               ),
             ),
-            Row(
-              children: [
-                Expanded(
-                  child: BuildButton(
-                    onPressed: () {
-                      navigateAndFinish(context, const HomeMainScreen());
-                    },
-                    text: 'Skip',
-                    textColor: mainColor,
-                    backColor: mainColor.withOpacity(0.1), isLoading: false,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: screenPadding),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: BuildButton(
+                      onPressed: () {
+                        navigateAndFinish(context, const HomeMainScreen());
+                      },
+                      text: 'Skip',
+                      isPrimary: false,
+                      isLoading: false,
+                    ),
                   ),
-                ),
-                SizedBox(
-                  width: 20.0.w,
-                ),
-                Expanded(
-                  child: BuildButton(
+                  const SizedBox(width: 12),
+                  Expanded(
+                    flex: 2,
+                    child: BuildButton(
                       onPressed: () {
                         if (pageNumber < widgetsList.length) {
-                          pageController.nextPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
-                          );
-                        }
-                        else{
+                          _goToPage(pageNumber);
+                        } else {
                           navigateAndFinish(context, const FinishSetupScreen());
                         }
                       },
                       text: 'Continue',
-                      textColor: Colors.white,
-                      backColor: mainColor, isLoading: false,),
-                ),
-              ],
+                      isLoading: false,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

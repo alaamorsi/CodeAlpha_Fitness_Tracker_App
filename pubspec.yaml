@@ -40,7 +40,6 @@ dependencies:
   flutter_bloc:
   bloc:
   conditional_builder_null_safety:
-  loading_indicator:
   shared_preferences:
   firebase_core:
   firebase_auth:
@@ -49,7 +48,6 @@ dependencies:
   salomon_bottom_bar:
   google_sign_in:
   flutter_picker:
-  google_nav_bar:
   fl_chart:
   dio:
 dev_dependencies:
@@ -92,11 +90,11 @@ flutter:
   fonts:
     - family: OutFit
       fonts:
-        - asset: assets/fonts/OutFit-Regular.ttf
+        - asset: assets/fonts/Outfit-Regular.ttf
           weight: 400
-        - asset: assets/fonts/OutFit-Medium.ttf
+        - asset: assets/fonts/Outfit-Medium.ttf
           weight: 500
-        - asset: assets/fonts/OutFit-Bold.ttf
+        - asset: assets/fonts/Outfit-Bold.ttf
           weight: 700
   #          style: italic
   #   - family: Trajan Pro

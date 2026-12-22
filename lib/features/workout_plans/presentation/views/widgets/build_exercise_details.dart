@@ -1,6 +1,7 @@
-import 'package:fitness_tracker_app/features/home/presentation/view_models/cubit.dart';
+import 'package:fitness_tracker_app/core/constants/colors.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
+import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_exercise_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildExerciseDetails extends StatelessWidget {
@@ -8,45 +9,51 @@ class BuildExerciseDetails extends StatelessWidget {
   final String name;
   final String times;
   final String instructions;
-  const BuildExerciseDetails({super.key, required this.image, required this.name, required this.times, required this.instructions});
+
+  const BuildExerciseDetails(
+      {super.key,
+      required this.image,
+      required this.name,
+      required this.times,
+      required this.instructions});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      color: Colors.white,
-      padding: EdgeInsets.all(15.0.w),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(screenPadding, 12, screenPadding, 12),
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(cardRadius),
+          child: SizedBox(
+            height: 0.42.sh,
+            child: BuildExerciseImage(
+                image: image,
+                iconSize: 48,
+                errorText: 'Animation not available'),
+          ),
+        ),
+        const SizedBox(height: 20),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: double.infinity,
-              height: 0.5.sh,
-              padding: EdgeInsets.all(10.0.w),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12.0.sp),
-                image:  DecorationImage(image: NetworkImage(image),fit: BoxFit.cover),
-              ),
+            Expanded(
+              child:
+                  Text(exerciseTitle(name), style: appTextTheme.headlineMedium),
             ),
-            SizedBox(height: 10.0.h,),
-            Text(name,style: TextStyle(fontSize: 21.0.sp,fontWeight: FontWeight.w500,color: Colors.black),),
-            Text(times,style: TextStyle(fontSize: 24.0.sp,fontWeight: FontWeight.w700,color: Colors.black),),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Icon(Icons.info_outline_rounded,color: Colors.black.withOpacity(0.5),),
-                SizedBox(width: 5.0.w,),
-                Expanded(child: Text(instructions,style: TextStyle(fontSize: 16.0.sp,fontWeight: FontWeight.w500,color: Colors.black.withOpacity(0.5)),)),
-              ],
+            const SizedBox(width: 16),
+            Text(
+              times,
+              style: appTextTheme.displayMedium!
+                  .copyWith(color: mainColor, height: 0.9),
             ),
           ],
         ),
-      ),
+        const SizedBox(height: 14),
+        Text(
+          instructions,
+          style: appTextTheme.bodyLarge!.copyWith(color: mutedTextColor),
+        ),
+      ],
     );
   }
 }

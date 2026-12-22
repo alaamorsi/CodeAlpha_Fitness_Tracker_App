@@ -1,29 +1,47 @@
+import 'package:fitness_tracker_app/core/constants/colors.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
+import 'package:fitness_tracker_app/core/shared_widgets/build_photo.dart';
+import 'package:fitness_tracker_app/core/shared_widgets/build_tap_card.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+/// One body area. Fills the slot the mosaic gives it.
 class BuildHomeItem extends StatelessWidget {
   final String image;
   final String text;
+  final Alignment alignment;
+  final double zoom;
+  final void Function() onTap;
 
-  const BuildHomeItem({super.key, required this.image, required this.text});
+  const BuildHomeItem({
+    super.key,
+    required this.image,
+    required this.text,
+    this.alignment = Alignment.center,
+    this.zoom = 1.0,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 0.5.sw - 20.0.w,
-      height: 120.0.h,
-      padding: EdgeInsets.only(left: 20.0.w, bottom: 10.0.w),
-      alignment: Alignment.bottomLeft,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.0.sp),
-        image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-            fontSize: 21.0.sp,
-            fontWeight: FontWeight.w500,
-            color: Colors.white),
+    return BuildTapCard(
+      onTap: onTap,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          BuildPhoto(
+              image: image,
+              alignment: alignment,
+              zoom: zoom,
+              scrim: 0.9,
+              scrimColor: surfaceColor),
+          Align(
+            alignment: Alignment.bottomLeft,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(text, style: appTextTheme.titleLarge),
+            ),
+          ),
+        ],
       ),
     );
   }

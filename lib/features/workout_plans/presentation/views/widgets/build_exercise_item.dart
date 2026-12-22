@@ -1,5 +1,6 @@
+import 'package:fitness_tracker_app/core/constants/theme.dart';
+import 'package:fitness_tracker_app/features/workout_plans/presentation/views/widgets/build_exercise_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildExerciseItem extends StatelessWidget {
   final String image;
@@ -14,73 +15,25 @@ class BuildExerciseItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: List.generate(
-              3,
-              (i) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: List.generate(
-                  2,
-                  (j) => const Padding(
-                    padding: EdgeInsets.all(2.0),
-                    child: Icon(
-                      Icons.circle,
-                      size: 8.0,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(controlRadius),
+            child: SizedBox.square(
+              dimension: 64,
+              child: BuildExerciseImage(image: image, iconSize: 24),
             ),
           ),
-        ),
-        SizedBox(
-          width: 20.0.w,
-        ),
-        Container(
-          width: 70.0.w,
-          height: 70.0.h,
-          decoration: BoxDecoration(
-            image: DecorationImage(
-                image: NetworkImage(image), fit: BoxFit.cover),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(exerciseTitle(name), style: appTextTheme.titleMedium),
           ),
-        ),
-        SizedBox(
-          width: 20.0.w,
-        ),
-        Flexible(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: TextStyle(
-                    fontSize: 16.0.sp,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black),
-              ),
-              SizedBox(
-                height: 5.0.h,
-              ),
-              Text(
-                times,
-                style: TextStyle(
-                  fontSize: 14.0.sp,
-                  fontWeight: FontWeight.w400,
-                  color: Colors.black.withOpacity(0.5),
-                ),
-              )
-            ],
-          ),
-        ),
-      ],
+          const SizedBox(width: 12),
+          Text(times, style: appTextTheme.headlineSmall),
+        ],
+      ),
     );
   }
 }

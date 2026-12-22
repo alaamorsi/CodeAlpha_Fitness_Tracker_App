@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildAuthAppBar extends StatelessWidget implements PreferredSizeWidget {
   final void Function() onPressedBackArrow;
@@ -9,19 +8,16 @@ class BuildAuthAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: Colors.white,
       automaticallyImplyLeading: false,
-      scrolledUnderElevation: 0.0,
-      elevation: 0.0,
+      leadingWidth: 64,
       leading: IconButton(
         onPressed: onPressedBackArrow,
-        icon: const Icon(Icons.arrow_back),
-        color: Colors.black,
+        tooltip: 'Back',
+        icon: const Icon(Icons.arrow_back_rounded, size: 26),
       ),
     );
   }
 
   @override
-  // TODO: implement preferredSize
-  Size get preferredSize => Size.fromHeight(40.0.h);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

@@ -1,5 +1,6 @@
 import 'package:fitness_tracker_app/core/constants/colors.dart';
 import 'package:fitness_tracker_app/core/constants/images.dart';
+import 'package:fitness_tracker_app/core/constants/theme.dart';
 import 'package:fitness_tracker_app/core/constants/variables.dart';
 import 'package:fitness_tracker_app/core/shared_function/navigation.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/cubit.dart';
@@ -7,8 +8,6 @@ import 'package:fitness_tracker_app/features/auth/presentation/views/start_scree
 import 'package:fitness_tracker_app/features/home/presentation/views/home_main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:loading_indicator/loading_indicator.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -20,21 +19,19 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController controller;
-  late Animation<Offset> animation;
+  late Animation<double> animation;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent, // Make the status bar transparent
-    ));
+    SystemChrome.setSystemUIOverlayStyle(appOverlayStyle);
     controller =
         AnimationController(duration: const Duration(seconds: 5), vsync: this);
-    animation = Tween<Offset>(
-      begin: const Offset(-2.0, 0.0),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
+    animation = CurvedAnimation(
+      parent: controller,
+      curve: const Interval(0.0, 0.18, curve: Curves.easeOut),
+    );
 
     controller.forward();
 
@@ -68,63 +65,60 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: 1.sw,
-        height: 1.sh,
-        decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                colors: [mainColor, Colors.black],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter)),
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-                image: AssetImage(splashImage),
-                fit: BoxFit.cover,
-                opacity: 0.2),
-          ),
-          child: SlideTransition(
-            position: animation,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const Spacer(),
-                Container(
-                  width: 150.0.w,
-                  height: 150.0.h,
-                  decoration: const BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage(splashIcon), fit: BoxFit.contain)),
-                  child: Padding(
-                    padding: EdgeInsets.only(top: 20.0.sp),
-                  ),
+      body: FadeTransition(
+        opacity: animation,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: FractionallySizedBox(
+                heightFactor: 0.7,
+                child: Image.asset(
+                  splashImage,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  cacheWidth: 1200,
+                  excludeFromSemantics: true,
                 ),
-                SizedBox(
-                  height: 20.0.h,
-                ),
-                Text(
-                  'BeFit',
-                  style: TextStyle(
-                      fontSize: 36.0.sp,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900),
-                ),
-                SizedBox(height: 100.0.h),
-                SizedBox(
-                  width: 50.0.w,
-                  height: 50.0.w,
-                  child: const LoadingIndicator(
-                    indicatorType: Indicator.ballPulse,
-                    colors: [Colors.white],
-                  ),
-                ),
-                SizedBox(height: 100.0.h),
-              ],
+              ),
             ),
-          ),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.55, 0.9],
+                  colors: [Color(0x000E1012), backgroundColor],
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                    screenPadding, 32, screenPadding, 32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('BeFit', style: appTextTheme.displayLarge),
+                    ),
+                    const Spacer(),
+                    AnimatedBuilder(
+                      animation: controller,
+                      builder: (context, _) => LinearProgressIndicator(
+                        value: controller.value,
+                        minHeight: 4,
+                        borderRadius: BorderRadius.circular(2),
+                        semanticsLabel: 'Loading',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
