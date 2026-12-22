@@ -43,9 +43,7 @@ class _BuildTextFormFieldState extends State<BuildTextFormField> {
           child: TextFormField(
             controller: widget.controller,
             style: appTextTheme.bodyLarge,
-            validator: (String? value) {
-              return;
-            },
+            validator: widget.onValidate,
             obscureText: isHidden,
             decoration: InputDecoration(
               prefixIcon: Icon(widget.prefixIcon, size: 22),

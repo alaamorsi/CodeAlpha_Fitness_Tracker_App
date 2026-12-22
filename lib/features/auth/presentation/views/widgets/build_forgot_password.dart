@@ -1,3 +1,4 @@
+import 'package:fitness_tracker_app/core/shared_function/validators.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/states.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/views/widgets/build_text_button.dart';
@@ -10,8 +11,6 @@ class BuildForgotPassword extends StatelessWidget {
 
   const BuildForgotPassword({super.key, required this.emailController});
 
-  static final RegExp _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
-
   void _showMessage(BuildContext context, String message) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -21,7 +20,7 @@ class BuildForgotPassword extends StatelessWidget {
   void _sendLink(BuildContext context) {
     FocusScope.of(context).unfocus();
     final String email = emailController.text.trim();
-    if (!_emailPattern.hasMatch(email)) {
+    if (validateEmail(email) != null) {
       _showMessage(context,
           'Enter your email above, then tap "Forgot password?" again.');
       return;

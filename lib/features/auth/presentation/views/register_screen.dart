@@ -3,6 +3,7 @@ import 'package:fitness_tracker_app/core/constants/theme.dart';
 import 'package:fitness_tracker_app/core/constants/variables.dart';
 import 'package:fitness_tracker_app/core/services/cache_helper.dart';
 import 'package:fitness_tracker_app/core/shared_function/navigation.dart';
+import 'package:fitness_tracker_app/core/shared_function/validators.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/cubit.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/view_models/states.dart';
 import 'package:fitness_tracker_app/features/auth/presentation/views/login_screen.dart';
@@ -78,17 +79,7 @@ class RegisterScreen extends StatelessWidget {
                         prefixIcon: Icons.email_outlined,
                         suffixOnPressed: () {},
                         suffixIcon: null,
-                        onValidate: (String? value) {
-                          if (value!.isEmpty) {
-                            return 'Can\'t be empty !';
-                          }
-                          if (!value.contains('@') &&
-                              !value.contains('.') &&
-                              value.length < 10) {
-                            return 'Invalid email !';
-                          }
-                          return null;
-                        },
+                        onValidate: validateEmail,
                       ),
                       const SizedBox(height: 20),
                       BuildTextFormField(
@@ -97,24 +88,16 @@ class RegisterScreen extends StatelessWidget {
                           isPassword: true,
                           prefixIcon: Icons.lock_outline,
                           suffixIcon: Icons.visibility_off_outlined,
-                          onValidate: (String? value) {
-                            if (value!.isEmpty) {
-                              return 'Can\'t be empty !';
-                            }
-                            if (!value.contains(RegExp(r'^.{6,}$'))) {
-                              return 'Must contain at least 6 characters !';
-                            }
-                            return null;
-                          },
+                          onValidate: validatePassword,
                           suffixOnPressed: () {}),
                       const SizedBox(height: 28),
                       BuildButton(
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
                             authenticationCubit.userRegister(
-                                email: emailController.text,
+                                email: emailController.text.trim(),
                                 password: passwordController.text,
-                                name: emailController.text.split('@')[0]);
+                                name: emailController.text.trim().split('@')[0]);
                           }
                         },
                         isLoading: state is AuthenticationRegisterLoadingState,
