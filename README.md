@@ -1,16 +1,59 @@
-# fitness_tracker_app
+# BeFit: Fitness Tracker
 
-A new Flutter project.
+A workout app that shows how to do each exercise and keeps a running total of your activity. Built with Flutter during my internship at CodeAlpha.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Exercises by body part:** chest, shoulders, arms, back, stomach and legs
+- **Two ready-made plans:** a daily exercise plan and a full-body HIIT plan
+- **Exercise guides:** an animation and a short instruction for each exercise
+- **Activity report:** total workouts, minutes and calories, saved to your account
+- **Sign-in:** email or Google, with password reset
+- **Setup screens:** gender, age, height, weight and goal
 
-A few resources to get you started if this is your first Flutter project:
+> **Work in progress:** the statistics chart on the report screen shows sample data, and the setup answers do not change the plans yet.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Built with
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Area | Tools |
+| :-- | :-- |
+| App | Flutter, Dart |
+| State management | Bloc / Cubit |
+| Backend | Firebase Authentication, Cloud Firestore |
+| Exercise data | [ExerciseDB API](https://rapidapi.com/justin-WFnsXH_t6/api/exercisedb) through Dio |
+| Charts | fl_chart |
+
+## Project structure
+
+```
+lib/
+├── core/            # Constants, API client, cache and shared widgets
+└── features/
+    ├── auth/
+    ├── home/
+    ├── report/
+    ├── settings/
+    ├── setup/
+    ├── splash/
+    └── workout_plans/
+```
+
+## Run it locally
+
+You need a Flutter version that includes Dart 3.5.3 or later, your own Firebase project, and an ExerciseDB key from RapidAPI.
+
+1. Clone the project and install the packages:
+
+   ```bash
+   git clone https://github.com/alaamorsi/CodeAlpha_Fitness_Tracker_App.git
+   cd CodeAlpha_Fitness_Tracker_App
+   flutter pub get
+   ```
+
+2. Run `flutterfire configure` to connect your Firebase project. Turn on Authentication (Email/Password and Google) and Cloud Firestore.
+3. Set your own `x-rapidapi-key` in `lib/core/services/dio_helper.dart`. Do not commit it.
+4. Run the app with `flutter run`.
+
+## Author
+
+**Alaa Morsy Fathy**, Flutter Developer · [GitHub](https://github.com/alaamorsi) · [LinkedIn](https://www.linkedin.com/in/alaa-morsy-fathy)
