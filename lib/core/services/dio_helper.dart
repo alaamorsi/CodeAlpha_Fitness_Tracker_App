@@ -1,5 +1,9 @@
 import 'package:dio/dio.dart';
 
+/// Set at build time, so the key never lives in the code:
+/// flutter run --dart-define-from-file=api_keys.json
+const exerciseApiKey = String.fromEnvironment('EXERCISE_API_KEY');
+
 class DioHelper {
   static late Dio dio;
 
@@ -24,7 +28,7 @@ class DioHelper {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
       "x-rapidapi-host": "exercisedb.p.rapidapi.com",
-      "x-rapidapi-key": "91469f9336msh27f3fa57b7afc7ap1e4cccjsn8344816162b2",  // Replace with your actual API key
+      "x-rapidapi-key": exerciseApiKey,
     };
 
     return await dio.get(

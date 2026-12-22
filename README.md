@@ -51,8 +51,13 @@ You need a Flutter version that includes Dart 3.5.3 or later, your own Firebase 
    ```
 
 2. Run `flutterfire configure` to connect your Firebase project. Turn on Authentication (Email/Password and Google) and Cloud Firestore.
-3. Set your own `x-rapidapi-key` in `lib/core/services/dio_helper.dart`. Do not commit it.
-4. Run the app with `flutter run`.
+3. Create `api_keys.json` in the project folder with your key. Git ignores this file.
+
+   ```json
+   { "EXERCISE_API_KEY": "your-key" }
+   ```
+
+4. Run the app with `flutter run --dart-define-from-file=api_keys.json`.
 
 ## Author
 
